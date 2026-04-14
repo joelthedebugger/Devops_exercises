@@ -15,4 +15,14 @@ class Hangman:
     # Check loss condition
         if len(self.incorrect_guesses) >= 8:
             self.phase = "lost"
-        
+
+    def print_state(self) -> None:
+        # Show word with blanks
+        display = ' '.join([l if l in self.guesses else '_' for l in self.word_to_guess])
+        print(display)
+    
+        # Show wrong guesses
+        print(f"wrong letters: {', '.join(self.incorrect_guesses)}")
+
+        # Show remaining attempts
+        print(f"remaining attempts: {8 - len(self.incorrect_guesses)}")
