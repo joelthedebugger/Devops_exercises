@@ -26,3 +26,18 @@ class Hangman:
 
         # Show remaining attempts
         print(f"remaining attempts: {8 - len(self.incorrect_guesses)}")
+
+if __name__ == "__main__":
+    word = input("Enter a word to guess: ")
+    game = Hangman(word)
+    
+    while game.phase == "setup" or game.phase == "running":
+        game.print_state()
+        letter = input("Guess a letter: ")
+        game.guess_letter(letter)
+    
+    game.print_state()
+    if game.phase == "won":
+        print("You won! 🎉")
+    else:
+        print(f"You lost! The word was: {game.word_to_guess}")
